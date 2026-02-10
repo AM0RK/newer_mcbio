@@ -1,6 +1,7 @@
 <template>
+    <Header />
     <div class="min-h-screen bg-white overflow-x-hidden">
-        <Header />
+        
 
         <!-- Hero Section -->
         <section class="py-20 px-4 sm:px-10 bg-gradient-to-br from-gray-50 to-gray-100">
@@ -319,7 +320,7 @@
 
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3'
-import { ref, onMounted, onUnmounted} from 'vue'
+import { ref} from 'vue'
 import Footer from '@/components/Footer.vue'
 import Header from '@/components/Header.vue'
 import logoImage from '/resources/images/logo.png'
@@ -370,55 +371,6 @@ const previousTestimonial = () => {
   currentTestimonial.value = testimonials.value[currentIndex.value]
 }
 
-const startAutoAdvance = () => {
-  autoAdvanceInterval = setInterval(() => {
-    nextTestimonial()
-  }, 10000) // Change testimonial every 5 seconds
-}
-
-const stopAutoAdvance = () => {
-  if (autoAdvanceInterval) {
-    clearInterval(autoAdvanceInterval)
-  }
-}
-
-onMounted(() => {
-  startAutoAdvance()
-})
-
-onUnmounted(() => {
-  stopAutoAdvance()
-})
 </script>
 
-<style scoped>
-@keyframes swipeIn {
-  from {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 
-@keyframes swipeOut {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-}
-
-.animate-swipeIn {
-  animation: swipeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-}
-
-.animate-swipeOut {
-  animation: swipeOut 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-}
-</style>
